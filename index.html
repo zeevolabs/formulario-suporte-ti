@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A1F36">
+<title>Autoavaliação técnica – Suporte de TI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --midnight:#1A1F36;--cyan:#00D9FF;--purple:#6B46C1;--orange:#F08A4B;
+ --bg:#F0F4F8;--card:#fff;--ink:#1A1F36;--txt:#374151;--mut:#6B7280;--line:#E5E7EB;--soft:#F7FAFC;
+ --grad:linear-gradient(90deg,#00D9FF,#6B46C1);
+ color-scheme:light;
+}
+@media(prefers-color-scheme:dark){:root{--bg:#12162A;--card:#1A1F36;--ink:#FFFFFF;--txt:rgba(255,255,255,.85);--mut:rgba(255,255,255,.6);--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.05);color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:76px}
+h1,h2,h3{color:var(--ink);font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.08;letter-spacing:-.02em;color:#fff}
+h2{font-size:clamp(1.3rem,2.8vw,1.6rem)}
+h3{font-size:.8rem;font-weight:600;color:var(--mut);margin:28px 0 10px;text-transform:none}
+a{color:inherit}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+/* hero */
+header{position:relative;background:var(--midnight);color:rgba(255,255,255,.8);overflow:hidden;padding:22px 0 44px}
+header::before{content:"";position:absolute;left:50%;top:-40%;width:760px;height:520px;transform:translateX(-50%);background:rgba(0,217,255,.12);border-radius:50%;filter:blur(110px);pointer-events:none}
+header .wrap{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:44px}
+.top a.brand{display:flex;align-items:center;gap:10px;border:0;padding:0;color:#fff;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.mark{display:inline-flex;width:36px;height:36px;border-radius:10px;background:var(--grad);align-items:center;justify-content:center}.mark svg{width:20px;height:20px}
+.top a{font-size:.9rem;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;padding:10px 14px;border:1px solid rgba(255,255,255,.2);border-radius:999px}
+.top a:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.tag{display:inline-block;font-size:.85rem;font-weight:500;color:var(--cyan);background:rgba(0,217,255,.1);border:1px solid rgba(0,217,255,.25);padding:6px 12px;border-radius:999px;margin-bottom:18px}
+header p.lead{font-size:1.125rem;line-height:1.7;max-width:640px;margin:18px 0 0}
+.prog{margin-top:30px;display:flex;align-items:center;gap:14px}
+.prog .t{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.prog .t i{display:block;height:100%;width:0;background:var(--grad);border-radius:999px;transition:width .35s}
+.prog span{font-size:.9rem;font-weight:600;color:#fff;min-width:7.5em;text-align:end}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;font-size:.88rem;font-weight:500;color:var(--txt);text-decoration:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover{border-color:var(--cyan)}
+
+main{padding:28px 0 72px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px clamp(18px,4vw,36px);margin-bottom:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:var(--grad);color:#fff;font-size:.85rem;font-weight:700;margin-bottom:12px}
+section>p.d{color:var(--mut);margin:8px 0 6px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px;margin-top:18px}
+label.f{display:block;font-weight:600;font-size:.95rem;color:var(--ink)}
+label.f small{display:block;font-weight:400;color:var(--mut);font-size:.82rem;margin-top:2px}
+input[type=text],select,textarea{width:100%;margin-top:8px;font:16px Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,217,255,.2)}
+textarea{min-height:110px;resize:vertical}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.req{color:var(--purple)}
+
+/* chips (checkbox) */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);font-size:.92rem;color:var(--txt);transition:all .15s}
+.chips input:checked+span{background:var(--midnight);border-color:var(--midnight);color:#fff}
+@media(prefers-color-scheme:dark){.chips input:checked+span{background:var(--cyan);border-color:var(--cyan);color:var(--midnight)}}
+.chips input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* matriz */
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;color:var(--mut);margin-top:10px}
+.legend b{color:var(--ink);font-weight:600}
+.item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:10px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.item .q{font-size:.95rem;color:var(--ink);font-weight:500}
+.item .q small{display:block;color:var(--mut);font-weight:400;font-size:.82rem}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:4px 2px;border-radius:7px;font-size:.78rem;font-weight:500;color:var(--mut);line-height:1.15;transition:all .15s}
+.seg input:checked+span{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+.seg label:nth-child(1) input:checked+span{color:var(--mut)}
+.seg label:nth-child(3) input:checked+span{color:var(--purple)}
+.seg label:nth-child(4) input:checked+span{background:var(--grad);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--cyan)}
+.item.miss .seg{border-color:var(--orange)}
+@media(prefers-color-scheme:dark){.seg input:checked+span{background:rgba(255,255,255,.14)}.seg label:nth-child(3) input:checked+span{color:#B79CFF}}
+@media(max-width:640px){.item{grid-template-columns:1fr}}
+
+/* botões */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:600 1rem Inter,sans-serif;min-height:50px;padding:0 22px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:all .15s}
+button:hover,.btn:hover{border-color:var(--cyan)}
+.pri{background:var(--cyan);border-color:var(--cyan);color:var(--midnight)}
+.pri:hover{background:#33E1FF}
+.dark{background:var(--midnight);border-color:var(--midnight);color:#fff}
+@media(prefers-color-scheme:dark){.dark{background:#fff;color:var(--midnight);border-color:#fff}}
+.full{width:100%}
+#msg{font-weight:600;font-size:.95rem;margin:12px 0 0}
+#msg.err{color:#E5484D}
+.note{font-size:.85rem;color:var(--mut)}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:18px 0;cursor:pointer;font-size:.95rem}
+.consent input{width:22px;height:22px;accent-color:var(--purple);flex:none;margin-top:2px}
+
+/* envio */
+.send{margin-top:22px;padding:22px;border-radius:14px;background:var(--midnight);color:rgba(255,255,255,.85)}
+.send h3{color:#fff;font-size:1.1rem;margin:0 0 6px}
+.send .note{color:rgba(255,255,255,.6)}
+.opt{display:grid;gap:10px;margin-top:16px}
+.send button,.send .btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff;justify-content:flex-start;text-align:start;min-height:56px;width:100%;padding:12px 16px;line-height:1.3}
+.send button:hover{border-color:var(--cyan)}
+.send button.pri{background:var(--cyan);border-color:var(--cyan);color:var(--midnight)}
+.send button small{display:block;font-weight:400;font-size:.8rem;opacity:.75}
+.ico{width:22px;height:22px;flex:none}
+
+/* relatório e visualizador */
+.drop{border:2px dashed var(--line);border-radius:14px;padding:28px;text-align:center;margin-top:16px;transition:border-color .15s}
+.drop.on{border-color:var(--cyan);background:rgba(0,217,255,.06)}
+.score{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.score div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px}
+.score div.main{background:var(--midnight);border-color:var(--midnight);color:#fff;grid-column:1/-1}
+.score span{font-size:.8rem;color:var(--mut);display:block;line-height:1.3}
+.score .main span{color:rgba(255,255,255,.7)}
+.score b{display:block;font-size:1.6rem;font-weight:700;color:var(--ink);margin-top:4px}
+.score .main b{font-size:2.4rem;color:#fff}
+.kv{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:8px 18px;margin:16px 0 0}
+.kv dt{color:var(--mut);font-size:.88rem}.kv dd{margin:0;white-space:pre-wrap;color:var(--ink)}
+.lv{display:grid;grid-template-columns:minmax(0,1fr) 140px 8.5em;gap:12px;align-items:center;font-size:.92rem;padding:8px 0;border-top:1px solid var(--line)}
+.lv .b{height:8px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lv .b i{display:block;height:100%;background:var(--grad)}
+.lv small{color:var(--mut);font-size:.82rem}
+.qa{border-top:1px solid var(--line);padding:14px 0}.qa b{color:var(--ink)}.qa p{margin:6px 0 0;white-space:pre-wrap}
+@media(max-width:640px){.kv{grid-template-columns:1fr}.kv dd{margin-bottom:8px}.lv{grid-template-columns:1fr 90px}.lv small{grid-column:1/-1;margin-top:-6px}}
+footer{text-align:center;font-size:.85rem;color:var(--mut);padding:0 20px 40px}
+footer a{color:var(--mut)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="top"><a href="./" class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Suporte de TI</a><a href="#ver" id="lnkVer">Ver resultado recebido</a></div>
+<span class="tag" id="tag">Suporte técnico de TI</span>
+<h1 id="h1">Autoavaliação <span class="grad">técnica</span></h1>
+<p class="lead" id="lead">Mapeie o que você já sabe de manutenção e prevenção de danos em computadores, redes, contas de usuário, acesso remoto e atendimento. Leva cerca de 20 minutos e não existe resposta errada.</p>
+<div class="prog" id="prog"><div class="t"><i id="progBar"></i></div><span id="progTxt">0% preenchido</span></div>
+</div></header>
+
+<div id="formView">
+<nav><div class="wrap">
+<a href="#s1">Perfil</a><a href="#s2">Experiência</a><a href="#s3">Conhecimentos</a><a href="#s4">Cursos</a><a href="#s5">Situações</a><a href="#s6">Objetivos</a><a href="#s7">Enviar</a>
+</div></nav>
+<main><div class="wrap">
+<form id="frm" novalidate>
+
+<section id="s1">
+<span class="num">1</span><h2>Perfil</h2>
+<p class="d">Não informe dados pessoais como CPF, telefone, e-mail, endereço ou idade. Um primeiro nome ou apelido basta.</p>
+<div class="g">
+<label class="f">Como quer ser identificado(a)? <span class="req">*</span><small>Primeiro nome, apelido ou um código</small><input type="text" id="ident" maxlength="40" autocomplete="off"></label>
+<label class="f">Vaga ou função de interesse<small>Ex.: Suporte N1, técnico de campo</small><input type="text" id="vaga"></label>
+<label class="f">Tempo de experiência com informática<select id="tempo"><option value="">Selecione</option><option>Nenhuma (quero começar)</option><option>Menos de 1 ano</option><option>1 a 2 anos</option><option>2 a 5 anos</option><option>Mais de 5 anos</option></select></label>
+<label class="f">Inglês<select id="ingles"><option value="">Selecione</option><option>Não leio nem falo</option><option>Básico (leio com tradutor)</option><option>Intermediário (leio documentação técnica)</option><option>Avançado (converso)</option></select></label>
+</div>
+<h3>Modelo de trabalho aceito</h3><div class="chips" id="modelo"></div>
+<h3>Disponibilidade</h3><div class="chips" id="turnos"></div>
+</section>
+
+<section id="s2">
+<span class="num">2</span><h2>Experiência</h2>
+<p class="d">Vale tudo o que você já fez na prática: em empresa, como autônomo, para família e amigos ou em projetos pessoais.</p>
+<h3>Onde você já atuou com informática</h3><div class="chips" id="onde"></div>
+<h3>Serviços que você já fez de verdade</h3><div class="chips" id="servicos"></div>
+<div class="g">
+<label class="f">Quantos atendimentos fazia, em média?<small>Ex.: 10 chamados/dia, 5 computadores/mês</small><input type="text" id="volume"></label>
+<label class="f">Ferramentas que já usou no trabalho<small>Ex.: GLPI, AnyDesk, planilha de inventário</small><input type="text" id="ferr_trab"></label>
+</div>
+<div class="g">
+<label class="f">O problema técnico mais difícil que você já resolveu<small>O que acontecia, o que testou, como resolveu e em quanto tempo</small><textarea id="caso_dificil"></textarea></label>
+<label class="f">Experiência com atendimento ao público, em qualquer área<small>Volume de pessoas, reclamações, metas, procedimentos</small><textarea id="atendimento"></textarea></label>
+<label class="f">Projetos pessoais ou "laboratório em casa"<small>Montou um PC, rede em casa, servidor, máquina virtual…</small><textarea id="homelab"></textarea></label>
+</div>
+</section>
+
+<section id="s3">
+<span class="num">3</span><h2>Conhecimentos técnicos</h2>
+<div class="legend"><span><b>Não conheço</b> nunca usei</span><span><b>Básico</b> preciso de ajuda</span><span><b>Intermediário</b> faço sozinho</span><span><b>Avançado</b> resolvo e ensino</span></div>
+<div id="matrizes"></div>
+<div class="g"><label class="f">Outras ferramentas ou tecnologias que você conhece<textarea id="outras_ferr"></textarea></label></div>
+</section>
+
+<section id="s4">
+<span class="num">4</span><h2>Cursos e certificações</h2>
+<h3>Concluídos</h3><div class="chips" id="certs"></div>
+<div class="g">
+<label class="f">Outros cursos de informática<small>Nome, instituição e ano</small><input type="text" id="outros_cursos"></label>
+<label class="f">Em andamento ou planejados<input type="text" id="cursos_and"></label>
+</div>
+<div class="g"><label class="f">Como você costuma aprender algo novo de tecnologia?<small>YouTube, documentação, cursos, fóruns, testando…</small><textarea id="aprender"></textarea></label></div>
+</section>
+
+<section id="s5">
+<span class="num">5</span><h2>Situações de atendimento</h2>
+<p class="d">Responda como faria no dia a dia. O que importa é o raciocínio.</p>
+<div class="g" id="casos" style="grid-template-columns:1fr"></div>
+</section>
+
+<section id="s6">
+<span class="num">6</span><h2>Objetivos</h2>
+<div class="g" style="grid-template-columns:1fr"><label class="f">Por que você quer trabalhar com suporte técnico?<textarea id="motivo"></textarea></label></div>
+<h3>Áreas de TI que mais te interessam no futuro</h3><div class="chips" id="areas"></div>
+<div class="g" style="grid-template-columns:1fr"><label class="f">Algo mais que gostaria de contar?<textarea id="extra"></textarea></label></div>
+</section>
+
+<section id="s7">
+<span class="num">7</span><h2>Concluir e enviar</h2>
+<p class="d">Suas respostas não são enviadas a nenhum servidor: ficam só no seu aparelho até você compartilhá-las com quem pediu esta avaliação.</p>
+<label class="consent"><input type="checkbox" id="consent"><span>Estou ciente de que minhas respostas serão compartilhadas com quem eu enviar, apenas para avaliação. <span class="req">*</span></span></label>
+<button type="submit" class="pri full">Concluir autoavaliação</button>
+<p id="msg" role="status"></p>
+<div class="send" id="send" hidden>
+<h3>Pronto! Agora envie suas respostas</h3>
+<p class="note">Escolha uma opção. A primeira funciona sempre, mesmo com respostas longas.</p>
+<div class="opt">
+<button type="button" class="pri" id="bArq"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3-3 3 3"/></svg><span>Enviar arquivo de respostas<small id="arqSub">Abre o menu de compartilhar: escolha WhatsApp ou e-mail</small></span></button>
+<button type="button" id="bTxt"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Enviar como texto<small>Resumo legível direto na conversa</small></span></button>
+<button type="button" id="bLink" hidden><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Enviar como link<small>Link curto o bastante para abrir em qualquer app</small></span></button>
+</div>
+<p class="note" id="sendMsg" role="status" style="margin-top:12px"></p>
+</div>
+<p class="note" style="margin-top:14px">O rascunho fica salvo só neste aparelho enquanto você preenche.</p>
+</section>
+</form>
+</div></main>
+</div>
+
+<main id="verView" hidden><div class="wrap">
+<section>
+<h2>Abrir respostas recebidas</h2>
+<p class="d">Selecione o arquivo <b>.json</b> que você recebeu, ou cole o conteúdo dele abaixo. Nada é enviado para a internet: o relatório é montado aqui mesmo.</p>
+<div class="drop" id="drop"><p style="margin:0 0 14px">Arraste o arquivo para cá ou</p><label class="btn dark" style="cursor:pointer">Escolher arquivo<input type="file" id="file" accept=".json,application/json,text/plain" hidden></label></div>
+<div class="g" style="grid-template-columns:1fr"><label class="f">Ou cole o conteúdo do arquivo<textarea id="paste" placeholder='{"formulario":"autoavaliacao-suporte-ti", ...}'></textarea></label></div>
+<div class="bar" style="margin-top:14px"><button type="button" class="pri" id="bAbrir">Ver relatório</button><a class="btn" href="./">Voltar ao formulário</a></div>
+<p id="verMsg" class="note" role="status"></p>
+</section>
+</div></main>
+
+<main id="repView" hidden><div class="wrap" id="rep"></div></main>
+
+<footer>As respostas ficam só no aparelho de quem responde. Nenhum dado é enviado para servidores.</footer>
+
+<script>
+{
+const FORM_ID='autoavaliacao-suporte-ti';
+const LV=['Não conheço','Básico','Intermediário','Avançado'];
+const M=[
+['Manutenção preventiva e prevenção de danos',[['prev_limp','Limpeza interna e externa','poeira, ventoinhas, filtros'],['prev_term','Pasta térmica e controle de temperatura'],['prev_esd','Cuidados com eletricidade estática (ESD)','pulseira antiestática, manuseio de peças'],['prev_ener','Proteção elétrica','nobreak, estabilizador, DPS, aterramento'],['prev_disk','Saúde do disco','SMART, CrystalDiskInfo, sinais de falha'],['prev_upd','Atualizações e patches','Windows Update, drivers, BIOS'],['prev_bkp','Rotina de backup preventivo'],['prev_amb','Ambiente e transporte','calor, umidade, líquidos, quedas'],['prev_vida','Inventário e ciclo de vida dos equipamentos']]],
+['Manutenção corretiva e hardware',[['hw_mont','Montagem de desktop'],['hw_troca','Troca de peças','memória, SSD/HD, fonte, placa de vídeo'],['hw_note','Manutenção de notebook','teclado, tela, bateria, dobradiça'],['hw_diag','Diagnóstico de defeitos','não liga, tela azul, travamento, lentidão'],['hw_impr','Impressoras e scanners','instalação, rede, fila travada, atolamento'],['hw_perif','Periféricos','monitores, dock, headset, webcam']]],
+['Sistemas operacionais',[['so_win','Windows 10/11','configuração, painel, usuários'],['so_inst','Formatação e instalação','pendrive bootável, drivers, migração de dados'],['so_rec','Recuperação do sistema','modo de segurança, restauração, reparo de inicialização'],['so_srv','Windows Server'],['so_lin','Linux'],['so_mac','macOS'],['so_mob','Android / iOS','e-mail, apps, Wi-Fi corporativo']]],
+['Redes',[['net_ip','IP, máscara e gateway'],['net_dns','DNS e DHCP'],['net_wifi','Wi-Fi e roteadores'],['net_cabo','Cabeamento','crimpar e testar cabo de rede'],['net_cmd','Comandos de diagnóstico','ping, ipconfig, tracert, nslookup'],['net_comp','Compartilhamento de pastas e impressoras'],['net_sw','Switch, VLAN e firewall (noções)']]],
+['Acesso remoto',[['rem_any','AnyDesk / TeamViewer / RustDesk'],['rem_rdp','Área de Trabalho Remota (RDP)'],['rem_qa','Assistência Rápida / Chrome Remote Desktop'],['rem_vpn','VPN','configurar e resolver problemas de conexão'],['rem_seg','Segurança no acesso remoto','consentimento do usuário, senhas, encerrar sessão'],['rem_ssh','SSH (noções)']]],
+['Contas e acessos',[['ac_ad','Active Directory','criar usuário, resetar senha, desbloquear, grupos'],['ac_gpo','GPO (políticas de grupo)'],['ac_entra','Microsoft Entra ID / Azure AD'],['ac_mdm','Intune ou outro MDM'],['ac_mfa','MFA / autenticação em dois fatores']]],
+['Office e colaboração',[['of_uso','Word, Excel, PowerPoint'],['of_out','Outlook','configurar conta, caixa cheia, regras'],['of_m365','Administração do Microsoft 365','licenças, caixas, OneDrive'],['of_reun','Teams / Zoom / Meet','áudio, vídeo, salas'],['of_gws','Google Workspace']]],
+['Processos de suporte',[['pr_tick','Sistema de chamados','GLPI, ServiceNow, Jira, Zendesk'],['pr_itil','ITIL','incidente, requisição, SLA, prioridade'],['pr_doc','Documentar soluções','passo a passo, base de conhecimento'],['pr_esc','Escalonar para outro nível corretamente'],['pr_inv','Inventário e entrega de equipamentos']]],
+['Segurança',[['sg_av','Antivírus / remoção de malware'],['sg_phish','Identificar phishing e golpes'],['sg_pass','Senhas e bloqueio de tela'],['sg_cript','Criptografia de disco (BitLocker)'],['sg_lgpd','LGPD (noções)']]],
+['Automação e outros',[['au_ps','PowerShell ou scripts .bat'],['au_vm','Máquinas virtuais','VirtualBox, VMware, Hyper-V'],['au_cloud','Nuvem','Azure, AWS, Google Cloud'],['au_ia','IA no suporte','ChatGPT, Copilot, Claude']]]
+];
+const C=[
+['c_senha','Um usuário diz que não consegue entrar no computador porque a senha não funciona. O que você pergunta e faz, passo a passo?'],
+['c_net','Um setor inteiro está sem internet, mas outro setor está funcionando. Como você investigaria?'],
+['c_lento','Um gestor reclama, irritado, que o notebook está muito lento e ele tem reunião em 10 minutos. Como você conduz o atendimento?'],
+['c_prev','Você assume o cuidado de 30 computadores de um escritório. Que rotina de manutenção preventiva você montaria?'],
+['c_liq','Um usuário derramou café no notebook, que ainda está ligado. O que você orienta e faz?'],
+['c_rem','Você precisa atender remotamente um usuário que tem pouca familiaridade com computador. Como conduz o acesso, do começo ao fim?'],
+['c_naosabe','Você recebe um chamado sobre algo que nunca viu e não sabe resolver. O que faz?'],
+['c_ip','Explique, como se fosse para alguém sem conhecimento técnico, o que é um endereço IP.']
+];
+const L={
+modelo:['Presencial','Híbrido','Remoto'],
+turnos:['Horário comercial','Escala / turnos','Noturno','Finais de semana','Plantão / sobreaviso','Atendimento em campo'],
+onde:['Empresa (help desk / service desk)','Técnico de campo','Assistência técnica / loja','Autônomo / freelancer','Família e amigos','Estágio','Projetos pessoais','Ainda não atuei'],
+servicos:['Formatação e instalação de sistema','Programas e drivers','Remoção de vírus','Troca de peças','Montagem de computador','Limpeza e pasta térmica','Roteador / Wi-Fi','Impressoras','Backup e recuperação','Cabo de rede','Configuração de e-mail','Acesso remoto','Manutenção de notebook','Configuração de celular','Usuários e senhas','Inventário'],
+certs:['ITIL 4 Foundation','CompTIA A+','CompTIA Network+','Google IT Support','Microsoft MS-900','Microsoft AZ-900','Microsoft MD-102','Cisco CCNA / redes Cisco','Linux Essentials','Técnico em Informática / Redes','Graduação em TI','Cursos livres (Senai, DIO, Alura…)'],
+areas:['Suporte N2/N3','Infraestrutura','Redes','Cloud','Segurança da informação','Desenvolvimento','Dados','Gestão de TI']
+};
+const LABEL={modelo:'Modelo de trabalho',turnos:'Disponibilidade',onde:'Onde já atuou',servicos:'Serviços já realizados',certs:'Cursos e certificações',areas:'Áreas de interesse'};
+const TXT=[['ident','Identificação'],['vaga','Vaga de interesse'],['tempo','Tempo de experiência'],['ingles','Inglês'],['volume','Volume de atendimentos'],['ferr_trab','Ferramentas usadas no trabalho'],['caso_dificil','Problema mais difícil que resolveu'],['atendimento','Atendimento ao público'],['homelab','Projetos pessoais'],['outras_ferr','Outras ferramentas'],['outros_cursos','Outros cursos'],['cursos_and','Cursos em andamento / planejados'],['aprender','Como aprende'],['motivo','Por que suporte técnico'],['extra','Observações']];
+const LINK_MAX=1800;
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const base=()=>location.href.split('#')[0];
+const slug=s=>String(s||'resultado').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w-]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'resultado';
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const pct=x=>x==null?'—':Math.round(x*100/3)+'%';
+const lvl=x=>Number.isInteger(x)&&x>=0&&x<4?x:null;
+
+/* ---- codificação para link curto (#r=) ---- */
+const b64u={enc:u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},dec:t=>{const s=atob(t.replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))}};
+const pipe=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
+async function encode(o){const u=new TextEncoder().encode(JSON.stringify(o));if('CompressionStream'in window){try{return 'z'+b64u.enc(await pipe(u,new CompressionStream('deflate-raw')))}catch(_){}}return 'j'+b64u.enc(u)}
+async function decode(t){const k=t[0],u=b64u.dec(t.slice(1));return JSON.parse(new TextDecoder().decode(k==='z'?await pipe(u,new DecompressionStream('deflate-raw')):u))}
+
+/* ---- resumo em texto ---- */
+function texto(o){
+ const grp=M.map(([g,its])=>[g,avg(its.map(([id])=>lvl(o.t?.[id])).filter(x=>x!=null))]);
+ let s=`*Autoavaliação técnica – Suporte de TI*\n${o.ident||''} · ${o.gerado_em||''}\n\n*Domínio técnico geral: ${pct(avg(Object.values(o.t||{}).map(lvl).filter(x=>x!=null)))}*\n`;
+ grp.forEach(([g,x])=>s+=`• ${g}: ${pct(x)}\n`);
+ s+='\n*Perfil e experiência*\n';
+ TXT.forEach(([id,l])=>{if(o[id])s+=`${l}: ${o[id]}\n`});
+ for(const k in L)if(o[k]?.length)s+=`${LABEL[k]}: ${o[k].join('; ')}\n`;
+ s+='\n*Conhecimentos técnicos*\n';
+ M.forEach(([g,its])=>{s+=`\n_${g}_\n`;its.forEach(([id,t])=>{const x=lvl(o.t?.[id]);s+=`- ${t}: ${x==null?'sem resposta':LV[x]}\n`})});
+ s+='\n*Situações de atendimento*\n';
+ C.forEach(([id,q],i)=>s+=`\n${i+1}. ${q}\n${o[id]||'(sem resposta)'}\n`);
+ return s}
+
+/* ---- relatório ---- */
+function valid(o){return o&&typeof o==='object'&&o.formulario===FORM_ID&&o.t&&typeof o.t==='object'}
+function showReport(o){
+ ['formView','verView'].forEach(i=>$(i).hidden=true);$('prog').hidden=true;$('repView').hidden=false;
+ $('tag').textContent='Relatório';$('h1').innerHTML='Resultado da <span class="grad">autoavaliação</span>';$('lead').textContent='Montado a partir das respostas recebidas. Nada foi enviado para a internet.';
+ const grp=M.map(([g,its])=>[g,avg(its.map(([id])=>lvl(o.t[id])).filter(x=>x!=null))]);
+ const geral=avg(Object.values(o.t).map(lvl).filter(x=>x!=null));
+ const kv=TXT.filter(([id])=>o[id]).map(([id,l])=>`<dt>${esc(l)}</dt><dd>${esc(o[id])}</dd>`).join('')+Object.keys(L).filter(k=>Array.isArray(o[k])&&o[k].length).map(k=>`<dt>${esc(LABEL[k])}</dt><dd>${o[k].map(esc).join(' · ')}</dd>`).join('');
+ $('rep').innerHTML=`
+ <section><h2>${esc(o.ident||'Sem identificação')}</h2><p class="note">Respondido em ${esc(o.gerado_em||'')}</p>
+ <div class="score"><div class="main"><span>Domínio técnico geral</span><b>${pct(geral)}</b></div>${grp.map(([g,x])=>`<div><span>${esc(g)}</span><b>${pct(x)}</b></div>`).join('')}</div>
+ <p class="note" style="margin-top:12px">Não conheço = 0 · Básico = 1 · Intermediário = 2 · Avançado = 3</p></section>
+ <section><h2>Perfil e experiência</h2><dl class="kv">${kv||'<dd>Sem respostas</dd>'}</dl></section>
+ <section><h2>Conhecimentos técnicos</h2>${M.map(([g,its])=>`<h3>${esc(g)}</h3>${its.map(([id,t])=>{const x=lvl(o.t[id]);return `<div class="lv"><span>${esc(t)}</span><span class="b"><i style="width:${x==null?0:x/3*100}%"></i></span><small>${x==null?'Sem resposta':LV[x]}</small></div>`}).join('')}`).join('')}</section>
+ <section><h2>Situações de atendimento</h2>${C.map(([id,q],i)=>`<div class="qa"><b>${i+1}. ${esc(q)}</b><p>${esc(o[id]||'(sem resposta)')}</p></div>`).join('')}</section>
+ <section><h2>Exportar</h2><div class="bar" style="margin-top:14px"><button type="button" id="rTxt">Copiar resumo em texto</button><button type="button" id="rJson">Baixar arquivo .json</button><a class="btn" href="./">Formulário em branco</a></div><p id="rMsg" class="note"></p></section>`;
+ $('rTxt').onclick=async()=>{try{await navigator.clipboard.writeText(texto(o));$('rMsg').textContent='Resumo copiado.'}catch(_){$('rMsg').textContent='Não foi possível copiar.'}};
+ $('rJson').onclick=()=>download(o);
+ scrollTo(0,0);
+}
+function fileOf(o){return new File([JSON.stringify(o,null,2)],`autoavaliacao-${slug(o.ident)}.json`,{type:'application/json'})}
+function download(o){const f=fileOf(o),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+
+/* ---- visualizador ---- */
+function openJSON(txt){let o;try{o=JSON.parse(txt)}catch(_){$('verMsg').textContent='Conteúdo inválido: não parece um arquivo de respostas.';return}
+ if(!valid(o)){$('verMsg').textContent='Este arquivo não é de respostas desta autoavaliação.';return}
+ history.replaceState(null,'',base()+'#relatorio');showReport(o)}
+function showVer(){['formView','repView'].forEach(i=>$(i).hidden=true);$('prog').hidden=true;$('verView').hidden=false;$('lnkVer').hidden=true;
+ $('tag').textContent='Para avaliadores';$('h1').innerHTML='Ver <span class="grad">resultado</span>';$('lead').textContent='Abra o arquivo de respostas que você recebeu para ver o relatório completo.'}
+$('file').addEventListener('change',e=>{const f=e.target.files[0];if(f)f.text().then(openJSON)});
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)f.text().then(openJSON)});
+$('bAbrir').addEventListener('click',()=>openJSON($('paste').value.trim()));
+
+/* ---- formulário ---- */
+for(const k in L)$(k).innerHTML=L[k].map((t,i)=>`<label><input type="checkbox" id="${k}_${i}" name="${k}" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('');
+$('matrizes').innerHTML=M.map(([g,its])=>`<h3>${esc(g)}</h3>${its.map(([id,t,s])=>`<div class="item" id="it_${id}"><div class="q">${esc(t)}${s?`<small>${esc(s)}</small>`:''}</div><div class="seg" role="radiogroup" aria-label="${esc(t)}">${LV.map((l,i)=>`<label><input type="radio" name="t_${id}" id="t_${id}_${i}" value="${i}"><span>${l}</span></label>`).join('')}</div></div>`).join('')}`).join('');
+$('casos').innerHTML=C.map(([id,q],i)=>`<label class="f">${i+1}. ${esc(q)}<textarea id="${id}"></textarea></label>`).join('');
+
+const frm=$('frm');
+const fields=()=>[...frm.querySelectorAll('input,textarea,select')];
+function prog(){const n=fields().filter(e=>!/checkbox|radio/.test(e.type));const r=M.flatMap(m=>m[1]);const all=n.length+r.length;const done=n.filter(e=>e.value.trim()).length+r.filter(([id])=>frm.querySelector(`input[name=t_${id}]:checked`)).length;const p=Math.round(done/all*100);$('progBar').style.width=p+'%';$('progTxt').textContent=p+'% preenchido'}
+function collect(){
+ const o={formulario:FORM_ID,versao:2,gerado_em:new Date().toLocaleString('pt-BR')};
+ [...TXT,...C].forEach(([id])=>{const v=$(id).value.trim();if(v)o[id]=v});
+ for(const k in L)o[k]=[...frm.querySelectorAll(`input[name=${k}]:checked`)].map(e=>e.value);
+ o.t={};M.forEach(([,its])=>its.forEach(([id])=>{const c=frm.querySelector(`input[name=t_${id}]:checked`);o.t[id]=c?+c.value:null}));
+ return o}
+function msg(t,err){const m=$('msg');m.textContent=t;m.className=err?'err':''}
+const sendMsg=t=>$('sendMsg').textContent=t;
+
+const KEY='autoavaliacao-suporte-ti-rascunho';
+function saveDraft(){try{const d={};fields().forEach(e=>{d[e.id]=/checkbox|radio/.test(e.type)?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d)fields().forEach(e=>{if(!(e.id in d))return;if(/checkbox|radio/.test(e.type))e.checked=!!d[e.id];else e.value=d[e.id]})}catch(_){}
+frm.addEventListener('input',()=>{prog();saveDraft()});
+frm.addEventListener('change',e=>{prog();saveDraft();const it=e.target.closest('.item');if(it)it.classList.remove('miss')});
+prog();
+
+let last=null,link=null;
+frm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!$('ident').value.trim()){msg('Informe como quer ser identificado(a) na seção 1.',true);$('ident').focus();return}
+ const falt=M.flatMap(m=>m[1]).filter(([id])=>!frm.querySelector(`input[name=t_${id}]:checked`));
+ falt.forEach(([id])=>$('it_'+id).classList.add('miss'));
+ if(!$('consent').checked){msg('Marque a caixa de ciência para concluir.',true);return}
+ last=collect();
+ const enc=await encode(last);link=base()+'#r='+enc;
+ $('bLink').hidden=link.length>LINK_MAX;
+ $('send').hidden=false;
+ msg(falt.length?`Concluído. ${falt.length} itens técnicos ficaram sem resposta (destacados em laranja); você pode voltar e completar antes de enviar.`:'Tudo preenchido. Obrigado!');
+ sendMsg('');$('send').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+const canFile=()=>{try{return !!navigator.canShare&&navigator.canShare({files:[fileOf({ident:'x'})]})}catch(_){return false}};
+if(!canFile())$('arqSub').textContent='Baixa o arquivo para você anexar no WhatsApp ou e-mail';
+$('bArq').addEventListener('click',async()=>{
+ if(!last)return;const f=fileOf(last);
+ if(canFile()){try{await navigator.share({files:[f],title:'Autoavaliação técnica',text:`Respostas da autoavaliação técnica de Suporte de TI (${last.ident}). Para ver o relatório, abra ${base()}#ver e selecione este arquivo.`});sendMsg('Arquivo compartilhado.');return}catch(err){if(err.name==='AbortError')return}}
+ download(last);sendMsg(`Arquivo "${f.name}" baixado. Anexe-o no WhatsApp ou e-mail para quem pediu a avaliação.`);
+});
+$('bTxt').addEventListener('click',async()=>{
+ if(!last)return;const t=texto(last);
+ if(navigator.share){try{await navigator.share({text:t});sendMsg('Texto compartilhado.');return}catch(err){if(err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(t);sendMsg('Resumo copiado. Cole na conversa do WhatsApp ou no e-mail.')}catch(_){sendMsg('Não foi possível copiar automaticamente.')}
+});
+$('bLink').addEventListener('click',async()=>{
+ if(!link)return;
+ if(navigator.share){try{await navigator.share({title:'Autoavaliação técnica',url:link});sendMsg('Link compartilhado.');return}catch(err){if(err.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(link);sendMsg('Link copiado.')}catch(_){sendMsg(link)}
+});
+
+/* ---- rotas ---- */
+async function route(){
+ const h=location.hash.slice(1);
+ if(h.startsWith('r=')){try{const o=await decode(h.slice(2));if(valid(o)){showReport(o);return}}catch(_){}
+  showVer();$('verMsg').textContent='O link recebido está incompleto ou inválido. Peça o arquivo de respostas.';return}
+ if(h==='ver'){showVer();return}
+ if(h==='relatorio'){history.replaceState(null,'',base());}
+ ['verView','repView'].forEach(i=>$(i).hidden=true);
+}
+route();
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h==='ver'||h.startsWith('r='))route();else if(!$('formView').hidden)return;else location.reload()});
+}
+</script>
+</body>
+</html>
